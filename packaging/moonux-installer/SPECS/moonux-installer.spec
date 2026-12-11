@@ -17,13 +17,17 @@ Textual-based terminal installer for MOONUX OS live media.
 %install
 mkdir -p %{buildroot}/usr/share/moonux-installer
 mkdir -p %{buildroot}/usr/lib/systemd/system
+mkdir -p %{buildroot}/usr/lib/systemd/system-preset
 cp -a %{_sourcedir}/moonux_installer %{buildroot}/usr/share/moonux-installer/
 cp -a %{_sourcedir}/systemd/. %{buildroot}/usr/lib/systemd/system/
+printf "enable moonux-installer.target\n" > %{buildroot}/usr/lib/systemd/system-preset/90-moonux-installer.preset
 
 %files
-/usr/share/moonux-installer
+%dir /usr/share/moonux-installer
+/usr/share/moonux-installer/
 /usr/lib/systemd/system/moonux-installer.service
 /usr/lib/systemd/system/moonux-installer.target
+/usr/lib/systemd/system-preset/90-moonux-installer.preset
 
 %changelog
 * Fri Dec 11 2026 Moon-ProjectsLX <maintainers@moonux.invalid> - 0.1-1

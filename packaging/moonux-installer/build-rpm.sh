@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 TOPDIR="$ROOT/build/rpmbuild-moonux-installer"
 
+rm -rf "$TOPDIR"
 mkdir -p "$TOPDIR"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 cp -a "$ROOT/installer/moonux_installer" "$TOPDIR/SOURCES/"
 mkdir -p "$TOPDIR/SOURCES/systemd"
