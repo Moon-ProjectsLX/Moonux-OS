@@ -4,6 +4,7 @@ Release:        1%{?dist}
 Summary:        MOONUX OS terminal installer
 License:        MIT
 BuildArch:      noarch
+BuildRequires:  systemd-rpm-macros
 Requires:       python3
 Requires:       python3-textual
 
@@ -21,6 +22,15 @@ mkdir -p %{buildroot}/usr/lib/systemd/system-preset
 cp -a %{_sourcedir}/moonux_installer %{buildroot}/usr/share/moonux-installer/
 cp -a %{_sourcedir}/systemd/. %{buildroot}/usr/lib/systemd/system/
 printf "enable moonux-installer.target\n" > %{buildroot}/usr/lib/systemd/system-preset/90-moonux-installer.preset
+
+%post
+%systemd_post moonux-installer.service
+
+%preun
+%systemd_preun moonux-installer.service
+
+%postun
+%systemd_postun_with_restart moonux-installer.service
 
 %files
 %dir /usr/share/moonux-installer
