@@ -1,15 +1,33 @@
 from textual.app import App, ComposeResult
+from textual.message import Message
 from textual.containers import Vertical
 from textual.widgets import Static, Footer
 from .hardware import detect_gpus
 from .storage import list_disks
 from .accounts import validate_account
 
+class InstallationFailure(Message):
+    def __init__(self, stage, error):
+        super().__init__()
+        self.stage = stage
+        self.error = str(error)
+
+
+class InstallationProgress(Message):
+    def __init__(self, event, stage, completed, total, percent):
+        super().__init__()
+        self.event = event
+        self.stage = stage
+        self.completed = completed
+        self.total = total
+        self.percent = percent
+
+
 STEPS = [
     ("", '[bold #B58AFF]Welcome and thank you for choosing MOONUX OS[/]\n\nA Fedora-based operating system, designed and ready for everything you want to have without needing to troubleshoot anything <3.\n\nStill in beta, so expect bugs and new updates soon.', ["Begin setup", "Exit"]),
-    ("Language", "Choose your installation language.", ["English (United States)", "French", "Arabic"]),
+    ("Language", "Choose your installation language.", ["English (US)", "English (UK)", "French", "Arabic", "Spanish", "German", "Portuguese (Brazil)", "Portuguese (Portugal)", "Italian", "Dutch", "Russian", "Turkish", "Polish", "Ukrainian", "Japanese", "Korean", "Chinese Simplified", "Chinese Traditional", "Hindi", "Swedish"]),
     ("Keyboard", "Choose your keyboard layout.", ["English (US)", "French (AZERTY)", "Arabic (101)"]),
-    ("Time zone", "Choose your time zone.", ["Africa/Tunis", "Europe/Paris", "UTC", "Choose later"]),
+    ("Time zone", "Choose your time zone.", ["Africa/Tunis", "Europe/Paris", "UTC"]),
     ("Desktop experience", "More options soon.", ["Default MOONUX Desktop (Hyprland + Ryoku)"]),
     ("Gaming setup", "Recommended if you want fewer setup problems when you start playing your games. These packages help prepare the system for gaming, but game compatibility can still vary. :)", ["Yes - install gaming packages", "No - skip gaming packages"]),
     ("Disk setup", "The 0.1 beta supports a clean-disk installation plan only. Install-alongside is planned for a future release.", ["Erase entire disk"]),
@@ -33,6 +51,14 @@ class MoonuxInstaller(App):
 
     def __init__(self):
         super().__init__()
+        self.installation_stage = "Preparing installation"
+        self.installation_completed = 0
+        self.installation_total = 0
+        self.installation_percent = 0
+        self.installation_success = False
+        self.installation_error = ""
+        self.readiness_report = None
+        self.readiness_error = ""
         self.step = 0
         self.answers = {}
         self.original_answers = {}
@@ -54,6 +80,60 @@ class MoonuxInstaller(App):
         yield Vertical(id="options")
         yield Static("↑ / ↓ = Move | Enter = Select | Number keys = Select | Esc = Back | Ctrl+Q = Quit | Type to enter text", id="hint")
         yield Footer()
+
+    def installation_progress_callback(self, *, event, stage, completed, total, percent):
+        self.call_from_thread(
+            self.post_message,
+            InstallationProgress(event, stage, completed, total, percent),
+        )
+
+    async def on_installation_failure(self, message: InstallationFailure):
+        await self.show_installation_failure(message.stage, message.error)
+
+    def installation_failure_callback(self, *, stage, error):
+        self.call_from_thread(
+            self.post_message,
+            InstallationFailure(stage, error),
+        )
+
+    async def on_installation_progress(self, message: InstallationProgress):
+        await self.update_installation_progress(
+            message.stage, message.completed, message.total, message.percent
+        )
+
+    def reset_installation_state(self):
+        self.installation_stage = "Preparing installation"
+        self.installation_completed = 0
+        self.installation_total = 0
+        self.installation_percent = 0
+        self.installation_success = False
+        self.installation_error = ""
+        self.readiness_report = None
+        self.readiness_error = ""
+
+    async def show_installation_failure(self, stage, error):
+        self.installation_success = False
+        self.installation_error = f"The installer encountered a problem during: {stage}."
+        self.mode = "failure"
+        await self.refresh_page()
+
+    async def update_installation_progress(self, stage, completed, total, percent):
+        from .orchestrator import stage_label
+        self.set_installation_progress(f"Step {completed + 1} of {total}: {stage_label(stage)}", completed, total, percent)
+        self.mode = "install_progress"
+        await self.refresh_page()
+
+    def mark_installation_success(self):
+        self.installation_success = True
+        self.installation_error = ""
+        self.mode = "success"
+
+    async def show_installation_success(self, result):
+        from .orchestrator import installation_succeeded
+        if not installation_succeeded(result):
+            raise RuntimeError("Installation has not completed successfully")
+        self.mark_installation_success()
+        await self.refresh_page()
 
     async def on_mount(self) -> None:
         await self.refresh_page()
@@ -111,18 +191,69 @@ class MoonuxInstaller(App):
 
         elif self.mode == "summary":
             title = "Summary"
-            description = "Review your selections. This build is a setup preview; it does not install or modify disks.\n\n"
+            description = "Review your MOONUX OS installation settings.
+
+"
             rows = []
             for index in range(1, len(STEPS)):
                 name = STEPS[index][0]
-                value = self.answers.get(name, "(not selected)")
+                value = "Selected" if name == "Installation disk" and self.answers.get(name) else self.answers.get(name, "(not selected)")
                 old = self.original_answers.get(name)
                 suffix = f' [changed from {old}]' if old is not None and old != value else ""
                 rows.append(f"{name}: {value}{suffix}")
-            if self.answers.get("Installation disk"):
-                rows.append("Installation disk: " + self.answers["Installation disk"])
             description += "\n".join(rows)
-            options = ["Exit setup preview", "Change selections"]
+            options = ["Validate installation settings", "Exit installer", "Change selections"]
+        elif self.mode == "readiness":
+            title = "MOONUX OS readiness check"
+            if self.readiness_report:
+                report = self.readiness_report
+                description = (
+                    "Settings and package plan validated successfully." + chr(10)*2
+                    + "Boot mode: {}".format(report["boot_mode"].upper()) + chr(10)
+                    + "Total packages planned: {}".format(report["package_count"]) + chr(10)
+                    + "Gaming: {}".format(report["gaming"]) + chr(10)*2
+                    + "Execution: " + report.get("execution_status", "Validation only") + chr(10) + "Validation only — no installation performed." + chr(10)*2
+                    + "Disk status: Unchanged" + chr(10) + "MOONUX OS has not been installed."
+                )
+            else:
+                description = self.readiness_error + chr(10)*2 + "No installation was started."
+            options = ["Return to installation summary"]
+        elif self.mode == "install_progress":
+            title = "Installing MOONUX OS"
+            percent = self.installation_percent if self.installation_total else 0
+            filled = round(percent / 5)
+            bar = "█" * filled + "░" * (20 - filled)
+            description = (
+                f"{self.installation_stage}
+
+"
+                f"[{bar}] {percent}%
+
+"
+                f"{self.installation_completed} of {self.installation_total} stages completed.
+
+"
+                "This might take a while, so relax, grab something to eat, idk go live ur life"
+            )
+            options = []
+        elif self.mode == "failure":
+            title = "Installation failed"
+            description = (
+                "MOONUX OS could not finish installing.
+
+"
+                f"Details: {self.installation_error}
+
+"
+                "No successful installation is being reported."
+            )
+            options = ["Return to setup", "Exit installer"]
+        elif self.mode == "success" and self.installation_success:
+            title = "Installation complete"
+            description = "Done! Restart your PC and enjoy :)
+
+Press R or Enter to restart."
+            options = []
         elif self.mode == "edit_menu":
             title = "What would you like to change?"
             description = "Choose a section to return to. Your other selections will be kept."
@@ -222,13 +353,38 @@ class MoonuxInstaller(App):
                 await self.refresh_page()
             return
 
+        if self.mode == "failure":
+            if number == 1:
+                self.reset_installation_state()
+                self.mode = "summary"
+                await self.refresh_page()
+            elif number == 2:
+                self.exit()
+            return
+
         if self.mode == "summary":
             if number == 1:
-                self.exit()
+                from .install import run_safe_installation
+                try:
+                    result = run_safe_installation(self.answers)
+                    self.readiness_report = result["results"][0]["report"]
+                    self.readiness_error = ""
+                except Exception:
+                    self.readiness_report = None
+                    self.readiness_error = "Please review your installation settings and try again."
+                self.mode = "readiness"
+                await self.refresh_page()
             elif number == 2:
+                self.exit()
+            elif number == 3:
                 self.mode = "edit_menu"
                 await self.refresh_page()
             return
+        if self.mode == "readiness":
+            self.mode = "summary"
+            await self.refresh_page()
+            return
+
         if self.mode == "edit_menu":
             if 1 <= number <= len(EDITABLE_STEPS):
                 self.editing_step = EDITABLE_STEPS[number - 1]
@@ -274,6 +430,12 @@ class MoonuxInstaller(App):
         await self.refresh_page()
 
     async def on_key(self, event) -> None:
+        if self.mode == "success" and self.installation_success:
+            if event.key in ("r", "enter"):
+                event.stop()
+                self.notify("Restart will be enabled after the real installation workflow is connected.")
+            return
+
         if self.mode in (
             "username_input", "password_input", "confirm_password_input"
         ):
