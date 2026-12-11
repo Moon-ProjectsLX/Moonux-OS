@@ -34,7 +34,7 @@ printf "enable moonux-installer.target\n" > %{buildroot}/usr/lib/systemd/system-
 
 %files
 %dir /usr/share/moonux-installer
-/usr/share/moonux-installer/
+/usr/share/moonux-installer/moonux_installer/
 /usr/lib/systemd/system/moonux-installer.service
 /usr/lib/systemd/system/moonux-installer.target
 /usr/lib/systemd/system-preset/90-moonux-installer.preset
