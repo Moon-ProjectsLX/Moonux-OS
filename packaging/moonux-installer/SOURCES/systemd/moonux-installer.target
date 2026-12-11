@@ -1,0 +1,6 @@
+[Unit]
+Description=MOONUX Installer Environment
+Requires=basic.target
+After=basic.target plymouth-quit.service plymouth-quit-wait.service
+Wants=systemd-udev-settle.service NetworkManager.service systemd-logind.service plymouth-quit.service plymouth-quit-wait.service moonux-installer.service
+AllowIsolate=yes
