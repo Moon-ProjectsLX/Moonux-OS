@@ -14,7 +14,7 @@ if [[ "$TARGET_ROOT" == "/" ]]; then
     exit 1
 fi
 
-for item in keys repositories packages packages/release; do
+for item in keys repositories packages packages/release packages/installer; do
     [[ -d "$MEDIA_ROOT/$item" ]] || {
         echo "Missing media directory: $item" >&2
         exit 1
@@ -31,6 +31,8 @@ install -D -m 0644 "$MEDIA_ROOT/packages/desktop.txt" "$TARGET_ROOT/etc/moonux/p
 install -D -m 0644 "$MEDIA_ROOT/packages/gaming.txt" "$TARGET_ROOT/etc/moonux/packages/gaming.txt"
 mkdir -p "$TARGET_ROOT/root/moonux-release"
 install -m 0644 "$MEDIA_ROOT"/packages/release/*.rpm "$TARGET_ROOT/root/moonux-release/"
+mkdir -p "$TARGET_ROOT/root/moonux-installer"
+install -m 0644 "$MEDIA_ROOT"/packages/installer/*.rpm "$TARGET_ROOT/root/moonux-installer/"
 install -D -m 0755 "$MEDIA_ROOT/scripts/install-release.sh" "$TARGET_ROOT/usr/local/sbin/moonux-install-release"
 install -D -m 0755 "$MEDIA_ROOT/scripts/install-desktop.sh" "$TARGET_ROOT/usr/local/sbin/moonux-install-desktop"
 
