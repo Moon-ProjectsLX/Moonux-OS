@@ -1,0 +1,9 @@
+[copr:copr.fedorainfracloud.org:sdegler:hyprland]
+name=MOONUX - Hyprland COPR
+baseurl=https://download.copr.fedorainfracloud.org/results/sdegler/hyprland/fedora-$releasever-$basearch/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=0
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-sdegler-hyprland
+includepkgs=aquamarine aquamarine-devel glaze-devel hyprcursor hyprcursor-devel hyprgraphics hyprgraphics-devel hypridle hyprland hyprland-devel hyprland-guiutils hyprland-protocols-devel hyprland-qt-support hyprland-uwsm hyprlang hyprlang-devel hyprpicker hyprpolkitagent hyprsunset hyprtoolkit hyprutils hyprutils-devel hyprwayland-scanner-devel hyprwire hyprwire-devel uwsm xdg-desktop-portal-hyprland
+skip_if_unavailable=0

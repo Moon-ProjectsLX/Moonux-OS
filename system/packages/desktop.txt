@@ -1,0 +1,41 @@
+# MOONUX OS - Hyprland desktop foundation
+
+# Ryoku desktop
+ryoku
+ryoku-desktop
+ryoku-desktop-hyprland
+ryoku-shell
+ryoku-blobs
+ryoku-extras
+ryoku-hub
+ryoku-keyring
+ryoku-palette-bridge
+ryoku-cursor-material
+sddm-theme-ryoku
+
+# Wayland compositor and desktop
+hyprland
+quickshell
+hyprland-preview-share-picker
+hyprpolkitagent
+hyprsunset
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+
+# Display manager
+sddm
+
+# Audio
+pipewire
+pipewire-alsa
+pipewire-pulseaudio
+wireplumber
+
+# Desktop essentials
+brightnessctl
+playerctl
+wl-clipboard
+wl-clip-persist
+grim
+slurp
+qt6-qtwayland

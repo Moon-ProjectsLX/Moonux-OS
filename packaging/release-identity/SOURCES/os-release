@@ -1,0 +1,12 @@
+NAME="MOONUX OS"
+VERSION="0.1"
+VERSION_ID=0.1
+PRETTY_NAME="MOONUX OS 0.1"
+ID=moonux
+ID_LIKE=fedora
+ANSI_COLOR="0;38;2;100;90;220"
+DEFAULT_HOSTNAME="moonux"
+HOME_URL="https://github.com/Moon-ProjectsLX/moonux-OS"
+DOCUMENTATION_URL="https://github.com/Moon-ProjectsLX/moonux-OS"
+SUPPORT_URL="https://github.com/Moon-ProjectsLX/moonux-OS/issues"
+BUG_REPORT_URL="https://github.com/Moon-ProjectsLX/moonux-OS/issues"

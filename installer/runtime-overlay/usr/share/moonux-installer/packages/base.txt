@@ -1,0 +1,17 @@
+# MOONUX OS - Base system packages
+NetworkManager
+NetworkManager-wifi
+kbd
+linux-firmware
+fwupd
+firewalld
+chrony
+bluez
+udisks2
+btrfs-progs
+snapper
+polkit
+dbus-broker
+flatpak
+mesa-dri-drivers
+vulkan-loader

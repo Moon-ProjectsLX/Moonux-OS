@@ -1,0 +1,19 @@
+cosign.key
+cosign.private
+/Containerfile
+*.iso
+*.iso-CHECKSUM
+# MOONUX generated build artifacts
+/output/
+/build/tmp/
+/build/work/
+*.rpm~
+*.src.rpm
+# Local signing and secret material
+*.gpg-private
+*.secret
+*.rev
+
+# Python-generated files
+__pycache__/
+*.py[cod]

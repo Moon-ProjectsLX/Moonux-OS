@@ -1,0 +1,7 @@
+# MOONUX OS - Gaming packages
+steam
+gamemode
+mangohud
+vulkan-tools
+mesa-vulkan-drivers
+mesa-vulkan-drivers.i686

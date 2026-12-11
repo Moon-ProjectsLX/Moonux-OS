@@ -1,0 +1,28 @@
+[Unit]
+Description=MOONUX OS Terminal Installer
+After=basic.target plymouth-quit.service plymouth-quit-wait.service systemd-logind.service NetworkManager.service
+Wants=basic.target NetworkManager.service
+Conflicts=getty@tty1.service
+Before=getty@tty1.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root
+Environment=HOME=/root
+Environment=TERM=linux
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/usr/lib/python3.15/site-packages:/usr/share/moonux-installer
+ExecStartPre=/usr/bin/chvt 1
+ExecStart=/usr/bin/python3 -m moonux_installer.app
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=no
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=moonux-installer.target
