@@ -4,6 +4,7 @@ Release:        1%{?dist}
 Summary:        MOONUX OS terminal installer
 License:        MIT
 BuildArch:      noarch
+Requires:       python3
 Requires:       python3-textual
 
 %description
