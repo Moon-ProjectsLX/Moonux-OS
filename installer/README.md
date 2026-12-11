@@ -55,3 +55,7 @@ Not yet implemented or not yet proven end to end:
 The current UI ends in a clearly labelled setup preview. It does not erase disks or
 claim to have installed MOONUX. Do not publish this build as a functioning installer
 until the outstanding items above are implemented and tested.
+
+## Readiness validation
+
+The installer can validate selected settings, account details, boot mode, and the package plan. The readiness screen reports the planned package count and gaming selection. This is validation only: it does not partition disks, format filesystems, install packages, or modify the host system. The real installation workflow remains unfinished.
