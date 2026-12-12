@@ -1,43 +1,38 @@
-# moonux-OS &nbsp; [![bluebuild build badge](https://github.com/moon-projectslx/moonux-os/actions/workflows/build.yml/badge.svg)](https://github.com/moon-projectslx/moonux-os/actions/workflows/build.yml)
+# MOONUX OS
 
-See the [BlueBuild docs](https://blue-build.org/how-to/setup/) for quick setup instructions for setting up your own repository based on this template.
+**A Fedora-based Linux distribution by Moon-ProjectsLX.**
 
-After setup, it is recommended you update this README to describe your custom image.
+MOONUX OS is a Linux desktop project built around a customizable Hyprland environment and the Ryoku desktop experience.
 
-## Installation
+## Current Release: 0.6 Beta
 
-> [!WARNING]  
-> [This is an experimental feature](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable), try at your own discretion.
+[Download MOONUX OS 0.6 Beta](https://github.com/Moon-ProjectsLX/moonux-OS/releases/tag/v0.6-beta)
 
-To rebase an existing atomic Fedora installation to the latest build:
+## Features
 
-- First rebase to the unsigned image, to get the proper signing keys and policies installed:
-  ```
-  bootc switch ghcr.io/moon-projectslx/moonux-os:latest
-  ```
-- Reboot to complete the rebase:
-  ```
-  systemctl reboot
-  ```
-- Then rebase to the signed image, like so:
-  ```
-  bootc switch --enforce-container-sigpolicy ghcr.io/moon-projectslx/moonux-os:latest
-  ```
-- Reboot again to complete the installation
-  ```
-  systemctl reboot
-  ```
+- Fedora-based operating system
+- Hyprland Wayland desktop
+- Ryoku desktop experience
+- Custom MOONUX branding
+- Custom terminal-based installer interface
+- RPM and DNF5 package management
 
-The `latest` tag will automatically point to the latest build. That build will still always use the Fedora version specified in `recipe.yml`, so you won't get accidentally updated to the next major version.
+## Release Status
 
-## ISO
+MOONUX OS 0.6 Beta currently provides a live environment and installer readiness checks.
 
-If build on Fedora Atomic, you can generate an offline ISO with the instructions available [here](https://blue-build.org/how-to/generate-iso/#_top). These ISOs cannot unfortunately be distributed on GitHub for free due to large sizes, so for public projects something else has to be used for hosting.
+**Important:** Installation to a physical disk is not yet implemented. This release is a beta preview, not a finished system installer.
 
-## Verification
+## Project
 
-These images are signed with [Sigstore](https://www.sigstore.dev/)'s [cosign](https://github.com/sigstore/cosign). You can verify the signature by downloading the `cosign.pub` file from this repo and running the following command:
+- **Developer:** Moon-ProjectsLX
+- **Repository:** https://github.com/Moon-ProjectsLX/moonux-OS
+- **Downloads:** https://github.com/Moon-ProjectsLX/moonux-OS/releases
 
-```bash
-cosign verify --key cosign.pub ghcr.io/moon-projectslx/moonux-os
-```
+## Contributing
+
+Suggestions, bug reports, and contributions are welcome.
+
+---
+
+© Moon-ProjectsLX
