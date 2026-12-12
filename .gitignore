@@ -1,5 +1,35 @@
+# Secrets and signing keys
 cosign.key
 cosign.private
-/Containerfile
+*.pem
+*.key
+
+# Release images and generated artifacts
 *.iso
-*.iso-CHECKSUM
+*.iso-*
+*.qcow2
+*.img
+*.rpm
+*.srpm
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# RPM build output
+BUILD/
+BUILDROOT/
+RPMS/
+SRPMS/
+SOURCES/
+SPECS/
+
+# Local build output
+/build/iso-*/
+/build/runtime-*/
+/build/release-v*/
