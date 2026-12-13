@@ -15,5 +15,6 @@ rpmbuild --define "_topdir $TOPDIR" -ba "$TOPDIR/SPECS/moonux-installer.spec"
 
 MEDIA_DIR="$ROOT/build/iso-overlay/moonux/packages/installer"
 mkdir -p "$MEDIA_DIR"
+find "$MEDIA_DIR" -maxdepth 1 -type f -name "moonux-installer-*.rpm" -delete
 find "$TOPDIR/RPMS" -type f -name "moonux-installer-*.rpm" -exec install -m 0644 {} "$MEDIA_DIR/" \;
 echo "MOONUX installer RPM staged for ISO media."

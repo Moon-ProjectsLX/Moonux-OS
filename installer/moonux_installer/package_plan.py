@@ -69,7 +69,7 @@ def create_package_plan(boot_mode, gaming="no"):
 
     return {
         "distribution": "MOONUX OS",
-        "version": "0.1 (beta)",
+        "version": "0.7 (beta)",
         "boot_mode": boot_mode,
         "groups": CORE_GROUPS.copy(),
         "packages": validate_packages(packages),

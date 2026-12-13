@@ -19,7 +19,7 @@ def create_installation_preview(disk_path, target, boot_mode=None):
 
     return {
         "distribution": "MOONUX OS",
-        "version": "0.1 (beta)",
+        "version": "0.7 (beta)",
         "disk_plan": plan,
         "btrfs_subvolumes": btrfs_layout(),
         "target": str(target_path),
@@ -36,6 +36,7 @@ from .orchestrator import InstallationStage
 
 
 def build_post_installation_stages(target, username, password, language, keyboard, timezone):
+    target = validate_target(target)
     return [
         InstallationStage(
             "Create user account",
@@ -88,3 +89,45 @@ def run_safe_installation(answers, boot_mode="uefi", on_progress=None):
     from .orchestrator import run_installation, create_progress_adapter
     stages = build_safe_installation_stages(answers, boot_mode=boot_mode)
     return run_installation(stages, on_progress=create_progress_adapter(on_progress))
+
+
+# Isolated test installation workflow. Never partitions or formats disks.
+import re
+from .dnf_install import TEST_ROOT, execute_dnf_test_install
+from .package_plan import create_package_plan
+
+
+def build_test_installation_stages(
+    target_name, boot_mode, gaming, username, password,
+    language, keyboard, timezone
+):
+    if not isinstance(target_name, str) or not re.fullmatch(
+        r"[A-Za-z0-9_-]{1,40}", target_name
+    ):
+        raise ValueError("Invalid test target name.")
+
+    target = TEST_ROOT / target_name
+    package_plan = create_package_plan(boot_mode, gaming)
+
+    return [
+        InstallationStage(
+            "Install MOONUX base packages",
+            lambda: execute_dnf_test_install(package_plan, target_name),
+        ),
+        *build_post_installation_stages(
+            target, username, password, language, keyboard, timezone
+        ),
+    ]
+
+
+def run_test_installation(
+    target_name, boot_mode, gaming, username, password,
+    language, keyboard, timezone, on_progress=None
+):
+    stages = build_test_installation_stages(
+        target_name, boot_mode, gaming, username, password,
+        language, keyboard, timezone
+    )
+    return run_installation(
+        stages, on_progress=create_progress_adapter(on_progress)
+    )

@@ -4,13 +4,13 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://standards.iso.org/iso/19770/-2/2015/schema.xsd http://standards.iso.org/iso/19770/-2/2015-current/schema.xsd"
   xml:lang="en-US"
-  tagId="com.github.Moon-ProjectsLX.moonux-OS-0.1"
+  tagId="com.github.Moon-ProjectsLX.moonux-OS-0.7"
   tagVersion="1"
   name="MOONUX OS"
-  version="0.1"
+  version="0.7"
   versionScheme="unknown"
   media="(OS:linux)">
   <Entity name="Moon-ProjectsLX" regid="github.com" role="tagCreator softwareCreator distributor" />
   <Link rel="license" href="https://github.com/Moon-ProjectsLX/moonux-OS/blob/main/LICENSE" />
-  <Meta product="MOONUX OS" colloquialVersion="0.1" summary="Linux distribution developed by Moon-ProjectsLX." />
+  <Meta product="MOONUX OS" colloquialVersion="0.7 Beta" summary="Linux distribution developed by Moon-ProjectsLX." />
 </SoftwareIdentity>

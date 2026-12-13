@@ -1,8 +1,10 @@
 from .orchestrator import InstallationStage
 from .target_configuration import configure_installed_system
+from .target import validate_target
 
 
 def build_configuration_stages(target, username, language, keyboard, timezone):
+    target = validate_target(target)
     return [
         InstallationStage(
             "Configure installed system",

@@ -1,5 +1,5 @@
 Name:           moonux-installer
-Version:        0.1
+Version:        0.7
 Release:        1%{?dist}
 Summary:        MOONUX OS terminal installer
 License:        MIT
@@ -19,6 +19,7 @@ Textual-based terminal installer for MOONUX OS live media.
 mkdir -p %{buildroot}/usr/share/moonux-installer
 mkdir -p %{buildroot}/usr/lib/systemd/system
 mkdir -p %{buildroot}/usr/lib/systemd/system-preset
+find %{_sourcedir}/moonux_installer -type d -name __pycache__ -prune -exec rm -rf {} +
 cp -a %{_sourcedir}/moonux_installer %{buildroot}/usr/share/moonux-installer/
 cp -a %{_sourcedir}/systemd/. %{buildroot}/usr/lib/systemd/system/
 printf "enable moonux-installer.target\n" > %{buildroot}/usr/lib/systemd/system-preset/90-moonux-installer.preset
@@ -40,5 +41,5 @@ printf "enable moonux-installer.target\n" > %{buildroot}/usr/lib/systemd/system-
 /usr/lib/systemd/system-preset/90-moonux-installer.preset
 
 %changelog
-* Fri Dec 11 2026 Moon-ProjectsLX <maintainers@moonux.invalid> - 0.1-1
+* Fri Dec 11 2026 Moon-ProjectsLX <maintainers@moonux.invalid> - 0.7-1
 - Add MOONUX OS terminal installer package.

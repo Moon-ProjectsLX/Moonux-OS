@@ -3,8 +3,8 @@ set -euo pipefail
 
 RPM_DIR=/root/moonux-release
 
-IDENTITY="$RPM_DIR/moonux-release-identity-0.1-1.fc45.noarch.rpm"
-COMMON="$RPM_DIR/moonux-release-common-0.1-1.fc45.noarch.rpm"
+IDENTITY="$RPM_DIR/moonux-release-identity-0.7-1.fc45.noarch.rpm"
+COMMON="$RPM_DIR/moonux-release-common-0.7-1.fc45.noarch.rpm"
 
 for package in "$IDENTITY" "$COMMON"; do
     if [[ ! -f "$package" ]]; then
@@ -28,7 +28,7 @@ dnf5 install -y "$IDENTITY" "$COMMON"
 
 echo "Verifying MOONUX OS identity..."
 grep -q "^ID=moonux$" /usr/lib/os-release
-grep -q "^PRETTY_NAME=\"MOONUX OS 0.1\"$" /usr/lib/os-release
+grep -q "^PRETTY_NAME=\"MOONUX OS 0.7 Beta\"$" /usr/lib/os-release
 cat /usr/lib/os-release
 
 echo "MOONUX OS release installation completed."

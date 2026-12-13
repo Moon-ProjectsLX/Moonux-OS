@@ -1,5 +1,5 @@
 Name:           moonux-release-common
-Version:        0.1
+Version:        0.7
 Release:        1%{?dist}
 Summary:        MOONUX OS release configuration and identity
 License:        MIT
@@ -28,7 +28,7 @@ Provides:       rpm_macro(fc45)
 Provides:       rpm_macro(fedora)
 Obsoletes:      fedora-release-common <= 45-14
 
-Requires:       moonux-release-identity = 0.1-1%{?dist}
+Requires:       moonux-release-identity = 0.7-1%{?dist}
 Requires:       fedora-release-identity = 45-14
 Requires:       fedora-release-variant = 45-14
 Requires:       fedora-repos(45)
@@ -66,7 +66,7 @@ install -m 0644 macros.dist %{buildroot}/usr/lib/rpm/macros.d/macros.dist
 install -m 0644 issue %{buildroot}/usr/lib/issue
 install -m 0644 issue.net %{buildroot}/usr/lib/issue.net
 install -m 0644 dnf-defaults.conf %{buildroot}/usr/share/dnf5/libdnf.conf.d/20-fedora-defaults.conf
-install -m 0644 moonux.swidtag %{buildroot}/usr/lib/swidtag/moon-projectslx/com.github.Moon-ProjectsLX.moonux-OS-0.1.swidtag
+install -m 0644 moonux.swidtag %{buildroot}/usr/lib/swidtag/moon-projectslx/com.github.Moon-ProjectsLX.moonux-OS-0.7.swidtag
 
 ln -s ../usr/lib/fedora-release %{buildroot}/etc/fedora-release
 ln -s fedora-release %{buildroot}/etc/redhat-release
@@ -97,9 +97,9 @@ ln -s ../../../usr/lib/swidtag/moon-projectslx %{buildroot}/etc/swid/swidtags.d/
 /usr/lib/issue.net
 /usr/lib/rpm/macros.d/macros.dist
 %dir /usr/lib/swidtag/moon-projectslx
-/usr/lib/swidtag/moon-projectslx/com.github.Moon-ProjectsLX.moonux-OS-0.1.swidtag
+/usr/lib/swidtag/moon-projectslx/com.github.Moon-ProjectsLX.moonux-OS-0.7.swidtag
 /usr/share/dnf5/libdnf.conf.d/20-fedora-defaults.conf
 
 %changelog
-* Thu Dec 10 2026 Moon-ProjectsLX <maintainers@moonux.invalid> - 0.1-1
+* Thu Dec 10 2026 Moon-ProjectsLX <maintainers@moonux.invalid> - 0.7-1
 - Initial MOONUX OS release configuration package.

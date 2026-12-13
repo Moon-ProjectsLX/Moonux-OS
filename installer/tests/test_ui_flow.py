@@ -38,18 +38,75 @@ class InstallerUIFlowTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_q_and_zero_can_be_typed_in_username(self):
         app = MoonuxInstaller()
-        app.step = 7
+        app.step = 5
         async with app.run_test() as pilot:
             await pilot.press("q", "0")
             self.assertEqual(app.account_username, "q0")
 
     async def test_escape_leaves_account_entry(self):
         app = MoonuxInstaller()
-        app.step = 7
+        app.step = 5
         async with app.run_test() as pilot:
             await pilot.press("escape")
             self.assertEqual(app.mode, "normal")
-            self.assertEqual(app.step, 6)
+            self.assertEqual(app.step, 4)
+
+
+    async def test_readiness_mode_renders_report_and_returns_to_summary(self):
+        app = MoonuxInstaller()
+        app.mode = "readiness"
+        app.readiness_report = {
+            "status": "Settings validated",
+            "disk_selected": True,
+            "boot_mode": "UEFI",
+            "desktop": "GNOME",
+            "gaming": "Yes",
+            "package_count": 42,
+            "execution_status": "Validation only; no packages installed",
+        }
+        async with app.run_test() as pilot:
+            await app.refresh_page()
+            self.assertEqual(app.query_one("#heading").render().plain, "Installation readiness")
+            self.assertIn("Settings validated", app.query_one("#description").render().plain)
+            await pilot.press("enter")
+            self.assertEqual(app.mode, "summary")
+            self.assertEqual(app.query_one("#heading").render().plain, "Summary")
+
+
+    async def test_summary_to_readiness_flow_populates_report_and_returns(self):
+        from unittest.mock import patch
+
+        fake_result = {
+            "ok": True,
+            "completed": 1,
+            "total": 1,
+            "percent": 100,
+            "results": [{
+                "report": {
+                    "status": "Ready for installation",
+                    "disk_selected": True,
+                    "boot_mode": "UEFI",
+                    "desktop": "Hyprland + Ryoku",
+                    "gaming": "Yes",
+                    "package_count": 55,
+                    "execution_status": "Validation only",
+                }
+            }],
+        }
+        app = MoonuxInstaller()
+        app.mode = "summary"
+        with patch("moonux_installer.install.run_safe_installation", return_value=fake_result):
+            async with app.run_test() as pilot:
+                await app.refresh_page()
+                self.assertEqual(app.query_one("#heading").render().plain, "Summary")
+                await pilot.press("enter")
+                await pilot.pause()
+                self.assertEqual(app.mode, "readiness")
+                self.assertEqual(app.query_one("#heading").render().plain, "Installation readiness")
+                self.assertIn("Ready for installation", app.query_one("#description").render().plain)
+                await pilot.press("enter")
+                self.assertEqual(app.mode, "summary")
+                self.assertEqual(app.query_one("#heading").render().plain, "Summary")
 
 
 if __name__ == "__main__":

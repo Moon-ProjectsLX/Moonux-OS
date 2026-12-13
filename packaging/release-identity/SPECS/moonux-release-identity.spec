@@ -1,5 +1,5 @@
 Name:           moonux-release-identity
-Version:        0.1
+Version:        0.7
 Release:        1%{?dist}
 Summary:        MOONUX OS release identity
 License:        MIT
@@ -29,5 +29,5 @@ install -m 0644 os-release %{buildroot}%{_prefix}/lib/os-release
 %license LICENSE
 %{_prefix}/lib/os-release
 %changelog
-* Thu Dec 10 2026 MOONUX OS Team <maintainers@moonux.invalid> - 0.1-1
+* Thu Dec 10 2026 MOONUX OS Team <maintainers@moonux.invalid> - 0.7-1
 - Initial MOONUX OS release identity package.

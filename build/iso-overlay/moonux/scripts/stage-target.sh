@@ -30,9 +30,10 @@ install -D -m 0644 "$MEDIA_ROOT/packages/base.txt" "$TARGET_ROOT/etc/moonux/pack
 install -D -m 0644 "$MEDIA_ROOT/packages/desktop.txt" "$TARGET_ROOT/etc/moonux/packages/desktop.txt"
 install -D -m 0644 "$MEDIA_ROOT/packages/gaming.txt" "$TARGET_ROOT/etc/moonux/packages/gaming.txt"
 mkdir -p "$TARGET_ROOT/root/moonux-release"
-install -m 0644 "$MEDIA_ROOT"/packages/release/*.rpm "$TARGET_ROOT/root/moonux-release/"
+install -m 0644 "$MEDIA_ROOT/packages/release/moonux-release-identity-0.7-1.fc45.noarch.rpm" "$TARGET_ROOT/root/moonux-release/"
+install -m 0644 "$MEDIA_ROOT/packages/release/moonux-release-common-0.7-1.fc45.noarch.rpm" "$TARGET_ROOT/root/moonux-release/"
 mkdir -p "$TARGET_ROOT/root/moonux-installer"
-install -m 0644 "$MEDIA_ROOT"/packages/installer/*.rpm "$TARGET_ROOT/root/moonux-installer/"
+install -m 0644 "$MEDIA_ROOT/packages/installer/moonux-installer-0.7-1.fc45.noarch.rpm" "$TARGET_ROOT/root/moonux-installer/"
 install -D -m 0755 "$MEDIA_ROOT/scripts/install-release.sh" "$TARGET_ROOT/usr/local/sbin/moonux-install-release"
 install -D -m 0755 "$MEDIA_ROOT/scripts/install-desktop.sh" "$TARGET_ROOT/usr/local/sbin/moonux-install-desktop"
 

@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from moonux_installer.accounts import validate_account
+from moonux_installer.orchestrator import InstallationError, InstallationStage, run_installation
 from moonux_installer.dnf_install import create_dnf_command
 from moonux_installer.package_plan import create_package_plan
 from moonux_installer.storage import get_installation_plan, list_disks
@@ -90,6 +91,56 @@ class StoragePlanTests(unittest.TestCase):
     def test_relative_target_is_rejected(self):
         with self.assertRaises(ValueError):
             validate_target("tmp/moonux")
+
+
+
+
+class OrchestratorTests(unittest.TestCase):
+    def test_success_reports_progress_after_each_stage(self):
+        events = []
+        stages = [
+            InstallationStage("Prepare", lambda: "prepared"),
+            InstallationStage("Configure", lambda: "configured"),
+        ]
+
+        result = run_installation(stages, events.append)
+
+        self.assertTrue(result["success"])
+        self.assertEqual(result["completed"], 2)
+        self.assertEqual(result["percent"], 100)
+        self.assertEqual([e["percent"] for e in events if e["event"] == "completed"], [50, 100])
+
+    def test_failure_stops_later_stages(self):
+        events = []
+        later_stage = unittest.mock.Mock()
+
+        def fail():
+            raise RuntimeError("test failure")
+
+        stages = [
+            InstallationStage("Prepare", lambda: None),
+            InstallationStage("Install", fail),
+            InstallationStage("Finish", later_stage),
+        ]
+
+        with self.assertRaises(InstallationError) as caught:
+            run_installation(stages, events.append)
+
+        self.assertEqual(caught.exception.stage, "Install")
+        self.assertEqual([e["event"] for e in events][-1], "failed")
+        later_stage.assert_not_called()
+
+    def test_empty_stage_list_is_rejected(self):
+        with self.assertRaises(ValueError):
+            run_installation([])
+
+    def test_duplicate_stage_names_are_rejected(self):
+        stages = [
+            InstallationStage("Prepare", lambda: None),
+            InstallationStage("Prepare", lambda: None),
+        ]
+        with self.assertRaises(ValueError):
+            run_installation(stages)
 
 
 if __name__ == "__main__":

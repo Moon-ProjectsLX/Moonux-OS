@@ -16,8 +16,8 @@ ISO_PACKAGES = ROOT / "build" / "iso-overlay" / "moonux" / "packages"
 REPOSITORY_SOURCE = ROOT / "build" / "repositories"
 REPOSITORY_DEST = ROOT / "build" / "iso-overlay" / "moonux" / "repositories"
 RELEASE_RPM_SOURCES = (
-    ROOT / "packaging" / "moonux-release" / "RPMS" / "noarch" / "moonux-release-common-0.1-1.fc45.noarch.rpm",
-    ROOT / "packaging" / "release-identity" / "RPMS" / "noarch" / "moonux-release-identity-0.1-1.fc45.noarch.rpm",
+    ROOT / "packaging" / "moonux-release" / "RPMS" / "noarch" / "moonux-release-common-0.7-1.fc45.noarch.rpm",
+    ROOT / "packaging" / "release-identity" / "RPMS" / "noarch" / "moonux-release-identity-0.7-1.fc45.noarch.rpm",
 )
 RELEASE_RPM_DEST = ISO_PACKAGES / "release"
 DEFAULT_TARGET = ROOT / "installer" / "runtime-overlay" / "etc" / "systemd" / "system" / "default.target"

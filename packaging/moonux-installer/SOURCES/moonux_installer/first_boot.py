@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+from .target import validate_target
 
 
 SERVICES = (
@@ -26,7 +27,7 @@ def _enable_service(root, service, target_name):
 
 
 def enable_first_boot_services(target):
-    root = Path(target).resolve()
+    root = validate_target(target)
     if root == Path("/"):
         raise ValueError("A separate installation target is required.")
     for service in SERVICES:
